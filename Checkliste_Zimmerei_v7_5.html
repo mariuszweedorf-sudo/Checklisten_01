@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklisten Zimmerei</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface2: #f0ede6;
+  --border: #d8d4cb;
+  --border2: #c8c4bb;
+  --text: #1a1917;
+  --text2: #6b6860;
+  --text3: #9b9890;
+  --accent: #c8410a;
+  --accent-light: #fdf0eb;
+  --accent2: #1a6fa8;
+  --accent2-light: #e8f3fb;
+  --green: #1e7e4e;
+  --green-light: #ebf7f1;
+  --amber: #b06800;
+  --amber-light: #fff6e0;
+  --red: #c0392b;
+  --red-light: #fdf0ee;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.06);
+  --radius: 6px;
+  --font: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; }
+
+/* ─── HEADER ─── */
+.app-header { background: #1a1917; color: #f5f3ee; padding: 14px 20px; display: flex; align-items: center; gap: 14px; position: sticky; top: 0; z-index: 100; }
+.app-logo { font-family: var(--mono); font-size: 20px; font-weight: 600; color: #c8410a; letter-spacing: -0.5px; }
+.app-title { font-size: 15px; font-weight: 500; }
+.app-subtitle { font-size: 12px; color: #9b9890; margin-top: 1px; }
+.header-spacer { flex: 1; }
+.header-meta { display: flex; gap: 10px; align-items: center; }
+.meta-input { background: #2c2a28; border: 1px solid #3c3a38; border-radius: 4px; color: #f5f3ee; padding: 5px 9px; font-size: 12px; font-family: var(--font); width: 180px; }
+.meta-input::placeholder { color: #6b6860; }
+.meta-input:focus { outline: none; border-color: #c8410a; }
+.meta-label { font-size: 11px; color: #6b6860; }
+
+/* ─── PROGRESS ─── */
+.progress-strip { background: #2c2a28; padding: 7px 20px; display: flex; align-items: center; gap: 14px; }
+.progress-track { flex: 1; height: 4px; background: #3c3a38; border-radius: 2px; overflow: hidden; max-width: 300px; }
+.progress-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 0.4s ease; }
+.progress-text { font-size: 11px; color: #9b9890; font-family: var(--mono); }
+.progress-text strong { color: #f5f3ee; }
+
+/* ─── TOOLBAR ─── */
+.toolbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tb-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+.tb-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.btn { padding: 5px 11px; border-radius: var(--radius); border: 1px solid var(--border2); background: var(--surface); color: var(--text); cursor: pointer; font-size: 12px; font-family: var(--font); font-weight: 500; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap; }
+.btn:hover { background: var(--surface2); border-color: var(--text3); }
+.btn.active, .btn:active { background: var(--text); color: var(--surface); border-color: var(--text); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: white; }
+.btn.primary:hover { background: #a83608; }
+.btn.success { background: var(--green); border-color: var(--green); color: white; }
+.btn.success:hover { background: #186040; }
+.filter-select { border: 1px solid var(--border2); border-radius: var(--radius); padding: 5px 9px; font-size: 12px; font-family: var(--font); background: var(--surface); color: var(--text); cursor: pointer; }
+.filter-select:focus { outline: none; border-color: var(--accent2); }
+
+/* ─── TABS ─── */
+.tab-area { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; padding: 0 20px; gap: 0; }
+.tab-area::-webkit-scrollbar { height: 3px; }
+.tab-area::-webkit-scrollbar-thumb { background: var(--border2); }
+.tab-btn { padding: 10px 14px; font-size: 12px; font-family: var(--font); font-weight: 500; border: none; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; color: var(--text2); white-space: nowrap; display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+.tab-btn:hover { color: var(--text); background: var(--surface2); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-btn.hidden-tab { opacity: 0.35; text-decoration: line-through; }
+.tab-badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; font-size: 10px; padding: 1px 6px; font-family: var(--mono); color: var(--text2); }
+.tab-btn.active .tab-badge { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.tab-add { padding: 10px 12px; font-size: 18px; border: none; background: transparent; cursor: pointer; color: var(--text3); }
+.tab-add:hover { color: var(--accent); }
+
+/* ─── CONTENT ─── */
+.main { max-width: 1100px; margin: 20px auto; padding: 0 16px 60px; }
+.sheet-panel { display: none; }
+.sheet-panel.active { display: block; }
+
+/* ─── CHECKLIST TABLE ─── */
+.list-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px; }
+.list-card-head { padding: 10px 16px; background: #1a1917; color: #f5f3ee; display: flex; align-items: center; gap: 10px; }
+.list-card-head .group-name { font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #c8c4bb; flex: 1; }
+.list-card-head .group-actions { display: flex; gap: 6px; }
+.btn-xs { padding: 3px 8px; border-radius: 4px; border: 1px solid #3c3a38; background: transparent; color: #c8c4bb; cursor: pointer; font-size: 11px; font-family: var(--font); transition: all 0.15s; }
+.btn-xs:hover { background: #3c3a38; color: #f5f3ee; }
+.btn-xs.danger:hover { background: #7a1a12; border-color: #a02a1e; color: white; }
+
+table.cl-table { width: 100%; border-collapse: collapse; }
+table.cl-table thead th { background: var(--surface2); padding: 7px 10px; font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); text-align: left; font-family: var(--mono); }
+table.cl-table thead th.col-check { width: 36px; text-align: center; }
+table.cl-table thead th.col-actions { width: 60px; text-align: center; }
+table.cl-table thead th.col-text { width: 160px; }
+table.cl-table thead th.col-menge { width: 80px; }
+table.cl-table thead th.col-komm { width: 100px; text-align: center; }
+table.cl-table thead th.col-rueck { width: 90px; text-align: center; }
+table.cl-table thead th.col-sort { width: 28px; cursor: pointer; text-align: center; color: var(--text3); }
+table.cl-table thead th.col-sort:hover { color: var(--accent); }
+
+table.cl-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+table.cl-table tbody tr:last-child { border-bottom: none; }
+table.cl-table tbody tr:hover { background: var(--surface2); }
+table.cl-table tbody tr.row-checked { background: var(--green-light); }
+table.cl-table tbody tr.row-hidden { display: none; }
+table.cl-table tbody tr.row-rueckstand { background: var(--amber-light); }
+table.cl-table tbody tr.row-rueckstand.row-checked { background: var(--green-light); }
+
+table.cl-table td { padding: 7px 10px; vertical-align: middle; }
+table.cl-table td.col-check { text-align: center; }
+table.cl-table td.col-actions { text-align: center; }
+
+.item-checkbox { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+.item-label-cell { position: relative; }
+.item-label-text { display: block; }
+.item-label-input { width: 100%; border: none; background: transparent; font-family: var(--font); font-size: 14px; color: var(--text); padding: 0; }
+.item-label-input:focus { outline: none; }
+.row-checked .item-label-input { color: var(--text3); text-decoration: line-through; }
+
+.cell-input { width: 100%; border: 1px solid transparent; background: transparent; font-family: var(--mono); font-size: 12px; color: var(--text); padding: 3px 6px; border-radius: 4px; }
+.cell-input:focus { outline: none; border-color: var(--accent2); background: var(--accent2-light); }
+
+/* Checkbox cells for Kommission + Rückstand */
+.cb-cell { text-align: center; vertical-align: middle; }
+.cb-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+.cb-wrap input[type=checkbox] { width: 17px; height: 17px; cursor: pointer; margin: 0; }
+.cb-wrap input[type=checkbox].komm-cb { accent-color: var(--accent2); }
+.cb-wrap input[type=checkbox].rueck-cb { accent-color: var(--amber); }
+.cb-wrap .cb-label { font-size: 9px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.3px; }
+.cb-wrap.checked-komm .cb-label { color: var(--accent2); font-weight: 600; }
+.cb-wrap.checked-rueck .cb-label { color: var(--amber); font-weight: 600; }
+tr.row-rueckstand { background: var(--amber-light); }
+
+.row-action-btn { width: 24px; height: 24px; border-radius: 4px; border: none; background: transparent; cursor: pointer; color: var(--text3); font-size: 14px; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.row-action-btn:hover { background: var(--surface2); color: var(--text); }
+.row-action-btn.hide-btn:hover { color: var(--amber); }
+.row-action-btn.del-btn:hover { color: var(--red); }
+
+/* ─── ADD ROW ─── */
+.add-row-area { padding: 0; border-top: 2px dashed var(--border2); display: flex; gap: 0; align-items: stretch; background: var(--surface2); }
+.add-row-input { flex: 1; border: none; border-right: 1px solid var(--border2); border-radius: 0; padding: 8px 12px; font-size: 13px; font-family: var(--font); color: var(--text); background: transparent; }
+.add-row-input:focus { outline: none; background: var(--accent2-light); }
+.btn-add-row { padding: 8px 16px; border-radius: 0; border: none; background: var(--accent2-light); color: var(--accent2); cursor: pointer; font-size: 12px; font-family: var(--font); font-weight: 600; border-left: 1px solid var(--accent2); white-space: nowrap; }
+.btn-add-row:hover { background: var(--accent2); color: white; }
+
+/* ─── ADD GROUP ─── */
+.add-group-area { margin-top: 12px; }
+.add-group-btn { width: 100%; padding: 10px; border: 2px dashed var(--border2); border-radius: var(--radius); background: transparent; color: var(--text3); cursor: pointer; font-size: 13px; font-family: var(--font); display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s; }
+.add-group-btn:hover { border-color: var(--accent2); color: var(--accent2); background: var(--accent2-light); }
+
+/* ─── SUMMARY ─── */
+.sheet-summary { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.sum-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 10px 16px; min-width: 120px; }
+.sum-card .sum-val { font-size: 22px; font-weight: 600; font-family: var(--mono); line-height: 1; }
+.sum-card .sum-label { font-size: 11px; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+.sum-card.green .sum-val { color: var(--green); }
+.sum-card.amber .sum-val { color: var(--amber); }
+.sum-card.red .sum-val { color: var(--red); }
+
+/* ─── SCHRAUBEN TABLE ─── */
+.schrauben-wrap { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.schrauben-wrap table { width: 100%; border-collapse: collapse; }
+.schrauben-wrap thead th { background: #1a1917; color: #c8c4bb; padding: 8px 14px; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; text-align: left; }
+.schrauben-wrap tbody tr { border-bottom: 1px solid var(--border); }
+.schrauben-wrap tbody tr:hover { background: var(--surface2); }
+.schrauben-wrap tbody td { padding: 8px 14px; }
+.schrauben-input { width: 100%; border: 1px solid transparent; background: transparent; padding: 4px 6px; border-radius: 4px; font-family: var(--mono); font-size: 13px; color: var(--text); }
+.schrauben-input:focus { outline: none; border-color: var(--accent2); background: var(--accent2-light); }
+
+/* ─── HIDE ROWS TOGGLE ─── */
+.show-hidden-btn { margin: 6px 16px 0; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text3); cursor: pointer; background: none; border: none; font-family: var(--font); }
+.show-hidden-btn:hover { color: var(--amber); }
+
+/* ─── FREE TAB ─── */
+.free-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 600px) { .free-grid { grid-template-columns: 1fr; } }
+.free-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
+.free-card-title { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-family: var(--mono); }
+.free-input { width: 100%; border: 1px solid var(--border); border-radius: 4px; padding: 7px 10px; font-size: 13px; font-family: var(--font); color: var(--text); background: var(--bg); resize: none; }
+.free-input:focus { outline: none; border-color: var(--accent2); background: var(--surface); }
+.free-table-wrap { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px; }
+.free-table { width: 100%; border-collapse: collapse; }
+.free-table th { background: #1a1917; color: #c8c4bb; padding: 8px 12px; font-size: 11px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; text-align: left; }
+.free-table td { padding: 6px 10px; border-bottom: 1px solid var(--border); }
+.free-table tr:last-child td { border-bottom: none; }
+.free-table tr:hover td { background: var(--surface2); }
+.free-td-input { width: 100%; border: none; background: transparent; font-family: var(--font); font-size: 13px; color: var(--text); padding: 2px 4px; border-radius: 3px; }
+.free-td-input:focus { outline: none; background: var(--accent2-light); }
+
+/* ─── MANAGE TABS MODAL ─── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(26,25,23,0.6); z-index: 999; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); padding: 24px; min-width: 340px; max-width: 480px; width: 100%; max-height: 80vh; overflow-y: auto; }
+.modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; font-family: var(--mono); }
+.modal-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.modal-item:last-child { border-bottom: none; }
+.modal-item label { flex: 1; font-size: 13px; }
+.modal-close { margin-top: 16px; width: 100%; }
+.toggle-switch { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; inset: 0; background: var(--border2); border-radius: 20px; cursor: pointer; transition: background 0.2s; }
+.toggle-slider:before { content: ''; position: absolute; width: 14px; height: 14px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: transform 0.2s; }
+.toggle-switch input:checked + .toggle-slider { background: var(--green); }
+.toggle-switch input:checked + .toggle-slider:before { transform: translateX(16px); }
+
+/* ─── PRINT ─── */
+@media print {
+  body { background: white; }
+  .app-header, .toolbar, .tab-area, .modal-overlay, .row-action-btn, .add-row-area, .add-group-area, .show-hidden-btn, .progress-strip, .btn, .add-group-btn, .sheet-summary, .header-meta .meta-label { display: none !important; }
+  .main { max-width: 100%; margin: 0; padding: 0; }
+  .sheet-panel { display: none !important; }
+  .sheet-panel.print-active { display: block !important; }
+  .list-card { box-shadow: none; border: 1px solid #ccc; margin-bottom: 8px; }
+  .list-card.print-hide { display: none !important; }
+  .list-card-head { background: #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .list-card-head .group-actions { display: none !important; }
+  table.cl-table tbody tr.row-hidden { display: none !important; }
+  .cell-input, .item-label-input { font-size: 11px; border: none !important; background: transparent !important; }
+  .free-td-input { font-size: 11px; }
+  /* Show checkbox state as symbol for print */
+  .cb-wrap input[type=checkbox] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="app-logo">ZM</div>
+  <div>
+    <div class="app-title">Zimmerei Checklisten</div>
+    <div class="app-subtitle">Baustellen-Management</div>
+  </div>
+  <div class="header-spacer"></div>
+  <div class="header-meta">
+    <span class="meta-label">Bauvorhaben</span>
+    <input type="text" class="meta-input" id="bauvorhaben" placeholder="Projekt eingeben…" />
+    <span class="meta-label">Datum</span>
+    <input type="date" class="meta-input" id="datum" />
+  </div>
+</div>
+
+<div class="progress-strip">
+  <span class="progress-text">Fortschritt</span>
+  <div class="progress-track"><div class="progress-fill" id="global-progress" style="width:0%"></div></div>
+  <span class="progress-text" id="global-pct"><strong>0</strong> / 0 erledigt</span>
+  <div style="flex:1"></div>
+  <span class="progress-text" id="rueck-count" style="color:#ef9f27"></span>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <span class="tb-label">Filter</span>
+  <select class="filter-select" id="group-filter" onchange="applyGroupFilter()">
+    <option value="all">Alle Gruppen</option>
+  </select>
+  <div class="tb-sep"></div>
+  <span class="tb-label">Anzeige</span>
+  <button class="btn" id="btn-show-hidden" onclick="toggleShowHidden()">&#128065; Ausgebl. zeigen</button>
+  <div class="tb-sep"></div>
+  <span class="tb-label">Druck</span>
+  <button class="btn" onclick="printFiltered()">&#128424; Gefiltert</button>
+  <button class="btn primary" onclick="printAll()">&#128196; Alle drucken</button>
+  <div class="tb-sep"></div>
+  <button class="btn" onclick="openManageTabs()">&#9881; Reiter</button>
+  <div class="tb-sep"></div>
+  <span class="tb-label">Speichern</span>
+  <button class="btn success" id="btn-save" onclick="saveNow()">&#128190; Speichern</button>
+  <button class="btn" id="btn-auto" onclick="toggleAuto()">&#128336; Auto: AUS</button>
+  <span id="cd" style="font-size:11px;color:var(--text3);font-family:var(--mono);display:none;min-width:44px"></span>
+  <div class="tb-sep"></div>
+  <span class="tb-label">Export / Import</span>
+  <button class="btn" onclick="exportJSON()">&#8659; JSON Export</button>
+  <button class="btn" onclick="document.getElementById('imp').click()">&#8657; JSON Import</button>
+  <input type="file" id="imp" accept=".json" style="display:none" onchange="importJSON(this)">
+</div>
+
+<div class="tab-area" id="tabs"></div>
+
+<div class="main" id="main-content"></div>
+
+<!-- Manage Tabs Modal -->
+<div class="modal-overlay" id="manage-modal">
+  <div class="modal">
+    <h3>Reiter verwalten</h3>
+    <div id="modal-tabs-list"></div>
+    <button class="btn modal-close" onclick="closeManageTabs()">Schließen</button>
+  </div>
+</div>
+
+<script>
+const SHEETS_DATA = [
+  { id:"latten", name:"Latten Unterdach", sections:[
+    { title:"Material", items:["Baustellenordner","Lattenmaß / Dachziegel","Unterdachfolie","Unterdachplatten","Dachschalung","Konterlatten","Dachlatten","Nageldichtung","Klebeband","Primer für Weichfaserplatten","Traufbohle (Farbe für Kante)","Trauffolien","Traufe Einhangblech / Traufstreifen","Lüftungsgitter"] },
+    { title:"Elektro", items:["Kabeltrommel","Verlängerungskabel","Kabel 380V Adapter 16-32A"] },
+    { title:"Geräte / Ausrüstung", items:["Leiter","lange Pritsche","Gerüst","Säcke, Besen, Schaufel","Arbeitsböcke"] },
+    { title:"Nägel / Befestigung", items:["Handnägel 100 / 90 / 130","Schlagtackerklammern GR / kl","Schußnägel 130 / 90","Schußnägel Impulsnagler"] },
+    { title:"Maschinen / Werkzeug", items:["E-Kette / Ersatzketten","Benzin-Kette Ersatzketten","Kanister mit Benzin/Öl","Handkreissäge","Impulsnagler","Kompressor","Schlauch / Schlauchtrommel","Schußkopf 130","Schußkopf 90","Kabelbinder","Firmenschild / Plane"] }
+  ]},
+  { id:"fassade", name:"Außenfassade", sections:[
+    { title:"Material", items:["Baustellenordner","Unterkonstruktion","Fassadenbretter","Glattkantbretter / Laibungsbretter","Insektenschutzgitter","Kompriband","Farbe"] },
+    { title:"Nägel / Schrauben", items:["Schrauben VA: 50 / 60 / 70","Würth Assy / 50 / 70 / 90 / 100","Schußnägel Impulsnagler","Schußnägel"] },
+    { title:"Elektro", items:["Kabeltrommel 220V","Verlängerungskabel","Kabel 380V Adapter 16-32A"] },
+    { title:"Geräte / Ausrüstung", items:["Kompressor","Schlauchtrommel","Kurbelböcke","lange Gerüstpritsche","Arbeitsböcke","Leiter / Bockleitern","Teleskoppritsche","Kabelbinder","Firmenschild / Plane"] },
+    { title:"Maschinen / Werkzeug", items:["Impulsnagler","Schußkopf VA","Handkreissäge 55er Maffel mit Schiene","Handkreissäge 85er Maffel","Kappsäge mit Tisch","Stichsäge","Schrauber","Säcke / Besen / Schaufel"] }
+  ]},
+  { id:"fussboden", name:"Fußboden OSB/Rauhspund", sections:[
+    { title:"Material", items:["Baustellenordner","Unterlagsfolie","Unterkonstruktion","OSB Platte","Rauhspund","Schiftholz","Klebeband","Fußleisten"] },
+    { title:"Nägel / Schrauben", items:["Würth Assy / 50 / 70 / 90 / 100 / 120","Schußnägel Impulsnagler","Schußnägel 90 / 70"] },
+    { title:"Elektro", items:["Kabeltrommel 220V","Verlängerungskabel","Kabel 380V Adapter 16-32A"] },
+    { title:"Geräte / Ausrüstung", items:["Kompressor","Schlauchtrommel","Lampen mit Stativ","Arbeitsböcke","Leiter / Bockleitern","Kabelbinder","Firmenschild / Plane"] },
+    { title:"Maschinen / Werkzeug", items:["Schußkopf 90","Handkreissäge 55er Maffel mit Schiene","Handkreissäge 85er Maffel","Kappsäge mit Tisch","Stichsäge","Schrauber","Sauger","Säcke / Besen / Schaufel"] }
+  ]},
+  { id:"balkenlage", name:"Balkenlage/Fasebretter", sections:[
+    { title:"Material", items:["Baustellenordner","Zeichnung / Statik","Dachpappe Streifenfolie","Deckenbalken","Fasebretter","PE Folie","Latten für Folie","OSB Platten","Winkel / HE Anker","Balkenträger / Stabdübel","Konusplättchen"] },
+    { title:"Nägel / Befestigung", items:["Handnägel 100 / 90","Schwerlastanker","Schußnägel 130 / 90","Schußnägel Impulsnagler","Kammnägel 50 / 75","Schrauben / Tellerkopfschrauben / Vollgewindeschrauben"] },
+    { title:"Elektro", items:["Kabeltrommel","Verlängerungskabel","Kabel 380V Adapter 16-32A"] },
+    { title:"Geräte / Ausrüstung", items:["Leiter","lange Pritsche","Gerüst","Säcke, Besen, Schaufel","Arbeitsböcke"] },
+    { title:"Maschinen / Werkzeug", items:["Gr. Schrauber","E-Kette / Ersatzketten / Kettenöl","Benzin-Kette Ersatzketten / Benzin","Schlagbohrer / Bohrer","Handkreissäge 55 / 85","Impulsnagler","Kompressor","Schlauch / Schlauchtrommel","Kammnagelschießer","Schußkopf 90","Brettspanner","Richtzwinge / Schraubzwingen","Gr Hammer","Wasserwaage 2m Richtscheit","Kranschlaufen / Lagerhölzer","Schleifer / Sauger","E Hobel","Kabelbinder","Firmenschild / Plane"] }
+  ]},
+  { id:"richtendach", name:"Richten Dach", sections:[
+    { title:"Material", items:["Baustellenordner","Zeichnung / Statik","Dachpappe Streifenfolie","Balken / Hölzer","Helme / Fallstopp / Handschuhe","Sparrennägel / Tellerkopfschrauben","Latten zum befestigen / aussteifen","Bolzen / Dübel / Scheiben / Muttern","Winkel / HE Anker / Sparrenpfettenanker","Balkenträger / Stabdübel","Rispenband"] },
+    { title:"Geräte / Ausrüstung", items:["Kurbelböcke / Gerüst","Kabeltrommel","Verlängerungskabel","Kabel 380V Adapter 16-32A","Leiter gr / Bockleitern gr","lange Pritsche","Arbeitsböcke","Säcke, Besen, Schaufel","gelber Kuhfuß"] },
+    { title:"Nägel / Befestigung", items:["Handnägel 100 / 90 / 130","Schwerlastanker","Schußnägel 130 / 90","Schußnägel Impulsnagler","Kammnägel 50 / 75","Schrauben 5/50 – 8/320"] },
+    { title:"Maschinen / Werkzeug", items:["Gr Schrauber","E-Kette / Ersatzketten / Kettenöl","Benzin-Kette Ersatzketten / Benzin","Schlagbohrer / Bohrer","Handkreissäge 125 / 85","Impulsnagler","Kompressor","Schlauch / Schlauchtrommel","Kammnagelschießer","Schußkopf 90 / 130","Zügli","Richtzwinge / Schraubzwingen","Gr Hammer","Wasserwaage 2m Richtscheit","Kranschlaufen / Lagerhölzer","Trageösen","Schlagschrauber Ringschlüssel","Seil zum Elemente führen","Kabelbinder","Firmenschild / Plane"] }
+  ]},
+  { id:"richtenhaus", name:"Richten Haus", sections:[
+    { title:"Material / Abbund", items:["Baustellenordner","Zeichnung / Statik","Balken / Hölzer","Helme / Fallstopp / Handschuhe","Latten Konterlatten zum befestigen","Bolzen / Dübel / Scheiben / Muttern","Winkel / HE Anker / Sparrenpfettenanker","Balkenträger / Stabdübel","Rispenband","Zulagen und Montagehölzer"] },
+    { title:"Dachhölzer", items:["Sparren","Zangen","Pfetten","Schwellen","Rähme","Stellbretter","Füllhölzer","Kanggen"] },
+    { title:"Verbindungsmaterial", items:["Sparrennägel / Tellerkopfschrauben","Handnägel 100 / 90 / 130","Schwerlastanker","Schußnägel 130 / 90","Schußnägel Gasdrucknagler","Kammnägel 50 / 75","Schrauben 5/50 – 8/320","Vollg. Schrauben 8/180 - 8/320","Tellerkopfschrauben","Vollgewindeschrauben","Spax","Bolzen","Scheiben","Dübel (Bulldogg / GEKA)"] },
+    { title:"Geräte / Ausrüstung", items:["Kurbelböcke / Gerüst / Lange Pritschen","Kabeltrommel","Verlängerungskabel","Kabel 380V Adapter 16-32A","Leiter gr / Bockleitern gr","Montagestützen","Arbeitsböcke","Säcke, Besen, Schaufel","gelber Kuhfuß"] },
+    { title:"Maschinen / Werkzeug", items:["E-Kette / Ersatzketten / Kettenöl","Benzin-Kette Ersatzketten / Benzin","Schlagbohrer / Bohrer","Handkreissäge 125 / 85","Schlauch / Schlauchtrommel","Kompressor","Schußkopf 90 / 130","Kammnagelschießer","Richtzwinge / Schraubzwingen","Zügli 3x","Wasserwaage 2m Richtscheit","Gr Hammer 5,0 kg","Richtschrauber Mafell","Kranschlaufen / Lagerhölzer Trageösen","Gr Schrauber Protool","Schlagschrauber Ringschlüssel","Seil zum Elemente führen","Klebebänder + Primer","Orcon / Quilli / Pistolen","Dampfbremse Streifenfolie","Kehl und Trauffolien","Abdichtbahnen Sockel + Kleber","Kabelbinder","Firmenschild / Plane"] }
+  ]},
+  { id:"schwellen", name:"Schwellen verlegen", sections:[
+    { title:"Material", items:["Baustellenordner","Zeichnung / Statik / Schwellenplan","Balken / Hölzer / Schwellen","Mörtel","Schiftholz Keile","Bolzen / Dübel / Scheiben / Muttern","Streifenpappe / Schweißbahn"] },
+    { title:"Messgeräte / Hilfsmittel", items:["Schnur / Schlagschnur","Nivelliergerät / Holzklötze / Batterien","Knarrenkasten","Maurerkellen","Arbeitsböcke","Säcke, Besen, Schaufel","gelber Kuhfuß","Schubkarre"] },
+    { title:"Nägel / Befestigung", items:["Handnägel 100 / 90","Schwerlastanker","Fixhülsen","Betonschrauben","Schlagtacker + Klammern","Schrauben 5/50 – 6/140"] },
+    { title:"Elektro", items:["Kabeltrommel","Verlängerungskabel","Kabel 380V Adapter 16-32A"] },
+    { title:"Maschinen / Werkzeug", items:["E-Kette / Ersatzketten / Kettenöl","Benzin-Kette Ersatzketten / Benzin","Schlagbohrer / Bohrer","Handkreissäge 125 / 85","Holzbohrer / Senker","Gr Schrauber","Gasflasche / Brenner","Zügli","Richtzwinge / Schraubzwingen","Gr Hammer","Wasserwaage 2m Richtscheit","Kabelbinder","Firmenschild / Plane"] }
+  ]},
+  { id:"stirnbretter", name:"Stirnbretter/Unterschlag", sections:[
+    { title:"Material", items:["Baustellenordner","Stirnbretter / Unterschlag","Unterdachfolie","Konterlatten","Dachlatten","Klebeband","Traufbohle","Farbe zum nach streichen"] },
+    { title:"Nägel / Befestigung", items:["Handnägel 100 / 90 / 130","Schlagtackerklammern GR / kl","Schußnägel VA","Schußnägel Impulsnagler","Schrauben VA 4,5/40 - 4,5/70","Schrauben 5/50 – 5/120","Handnägel verzinkt gestaucht 2,5/50 – 3,8/100","Klammern 55/64"] },
+    { title:"Elektro", items:["Kabeltrommel","Verlängerungskabel","Kabel 380V Adapter 16-32A"] },
+    { title:"Geräte / Ausrüstung", items:["Leiter","lange Pritsche","Gerüst","Säcke, Besen, Schaufel","Arbeitsböcke"] },
+    { title:"Maschinen / Werkzeug", items:["E Hobel","E-Kette / Ersatzketten","Impulsnagler","Kompressor","Schlauch / Schlauchtrommel","Schußkopf VA","Handkreissäge 55 / 85","Kappsäge / Elu","Sägeschiene","Klammerschießer 55/64","Fuchsschwanz","Handhobel","Akku-Handkreissäge","Kabelbinder","Firmenschild / Plane"] }
+  ]},
+  { id:"mauerwerk", name:"Fassade Mauerwerk", sections:[
+    { title:"Material", items:["Baustellenordner","Unterkonstruktion KVH","Holzweichfaserplatten / Putzträger","Laibungsplatten","Insektenschutzgitter","Kompriband","Sockelschiene","Konterlatten","Dämmung / Stopfhanf","Sockeldämmung","Kleber","Klebeband"] },
+    { title:"Nägel / Befestigung", items:["BMF Winkel / Kammnägel","Rahmendübel","VA Klammern BS 100-160","Würth Assy / 50 / 70 / 90 / 100","Schußnägel Impulsnagler","Schußnägel 90","Plattenstifte"] },
+    { title:"Elektro", items:["Kabeltrommel 220V","Verlängerungskabel","Kabel 380V Adapter 16-32A"] },
+    { title:"Geräte / Ausrüstung", items:["Kompressor","Schlauchtrommel","lange Wasserwaage","Kurbelböcke","lange Gerüstpritsche","Arbeitsböcke","Leiter / Bockleitern","Teleskoppritsche","Kabelbinder","Firmenschild / Plane"] },
+    { title:"Maschinen / Werkzeug", items:["Reibebrett","Exenterschleifer","Flockenlochbohrer","Impulsnagler","Schußkopf 90","Handkreissäge 55er Maffel mit Schiene","Handkreissäge 85er Maffel","Kappsäge mit Tisch","Schrauber gr.","Dämmstoffsäge","Klammerer Putzträger","Säcke / Besen / Schaufel"] }
+  ]},
+  { id:"carport", name:"Richten Carport", sections:[
+    { title:"Material", items:["Baustellenordner","Zeichnung / Statik","Pfostenträger / Gewindestangen","Balken / Hölzer","Mörtel / Beton","Spaten / Lochspaten","Latten zum befestigen aussteifen","Bolzen / Dübel / Scheiben / Muttern","Winkel / Türscharniere / Schloss","Balkenträger / Stabdübel","Rispenband","Folie zum Pflasterabdecken"] },
+    { title:"Geräte / Ausrüstung", items:["Kurbelböcke / Gerüst / Drehsteifen","Kabeltrommel","Verlängerungskabel","Kabel 380V Adapter 16-32A","Bockleitern gr","lange Pritsche","Arbeitsböcke","Säcke, Besen, Schaufel","gelber Kuhfuß"] },
+    { title:"Nägel / Befestigung", items:["Handnägel 100 / 90 / 130","Tellerkopfschrauben","Schußnägel 130 / 90","Schußnägel Impulsnagler VA Linsenkopf","Kammnägel 50 / 75","Schrauben 5/50 – 8/320"] },
+    { title:"Maschinen / Werkzeug", items:["Gr Schrauber","E-Kette / Ersatzketten / Kettenöl","Benzin-Kette Ersatzketten / Benzin","Schlagbohrer / Bohrer 25mm","Handkreissäge 125 / 85","Impulsnagler","Flex zum Pflaster schneiden / kl. Flex","Schlauch / Schlauchtrommel / Kompressor","Kammnagelschießer","Schußkopf 90 / 130","Zügli","Richtzwinge / Schraubzwingen","Gr Hammer","Wasserwaage 2m Richtscheit","Kranschlaufen / Lagerhölzer","Nußkasten","Schlagschrauber Ringschlüssel","Mauerbütt / Eimer","Kabelbinder","Firmenschild / Plane"] }
+  ]},
+  { id:"schrauben", name:"Standardschrauben", type:"table" },
+  { id:"frei", name:"Freier Reiter", type:"free" }
+];
+
+const SCHRAUBEN_ITEMS = [
+  "SPAX 5/60","SPAX 5/70","SPAX 5/80","SPAX 5/90","SPAX 5/100","SPAX 5/120",
+  "SPAX 6/140","SPAX 6/160","SPAX 6/180","SPAX 6/200",
+  "VA SPAX Bh.Sp. 4,5/50","VA SPAX Bh.Sp. 4,5/60","VA SPAX Bh.Sp. 4,5/70","VA SPAX Bh.Sp. 4,5/80"
+];
+
+let rowIdCounter = 10000;
+let showHiddenRows = false;
+let activeGroupFilter = 'all';
+let hiddenTabs = new Set();
+
+function gid(id){ return document.getElementById(id); }
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function uid(){ return 'r'+(++rowIdCounter); }
+
+// ── Build group filter options ──
+function buildGroupFilter(){
+  const sel = gid('group-filter');
+  const groups = new Set();
+  SHEETS_DATA.forEach(s=>{
+    if(s.sections) s.sections.forEach(sec=>groups.add(sec.title));
+  });
+  // Add "Rückstand" as virtual group
+  groups.add('Rückstand');
+  sel.innerHTML = '<option value="all">Alle Gruppen</option>';
+  [...groups].sort().forEach(g=>{
+    const opt = document.createElement('option');
+    opt.value = g; opt.textContent = g;
+    sel.appendChild(opt);
+  });
+}
+
+function applyGroupFilter(){
+  activeGroupFilter = gid('group-filter').value;
+  document.querySelectorAll('.list-card').forEach(card=>{
+    const groupName = card.dataset.group;
+    let show = false;
+    if(activeGroupFilter === 'all'){ show = true; }
+    else if(activeGroupFilter === 'Rückstand'){
+      const hasRueck = Array.from(card.querySelectorAll('.rueck-cb')).some(cb=>cb.checked);
+      show = hasRueck;
+    } else {
+      show = groupName === activeGroupFilter;
+    }
+    card.style.display = show ? '' : 'none';
+  });
+}
+
+// ── Build tabs ──
+function buildTabs(){
+  const el = gid('tabs');
+  el.innerHTML = '';
+  SHEETS_DATA.forEach((s,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (i===0?' active':'') + (hiddenTabs.has(s.id)?' hidden-tab':'');
+    btn.id = 'tab_'+s.id;
+    btn.dataset.id = s.id;
+    const badgeSpan = (s.type!=='table'&&s.type!=='free') ? `<span class="tab-badge" id="badge_${s.id}">0/0</span>` : '';
+    btn.innerHTML = esc(s.name) + badgeSpan;
+    btn.onclick = ()=>switchTab(s.id);
+    el.appendChild(btn);
+  });
+  // Add free tab button
+  const addBtn = document.createElement('button');
+  addBtn.className = 'tab-add'; addBtn.title = 'Neuen Reiter anlegen';
+  addBtn.textContent = '+';
+  addBtn.onclick = addNewTab;
+  el.appendChild(addBtn);
+}
+
+function switchTab(id){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.id===id));
+  document.querySelectorAll('.sheet-panel').forEach(p=>p.classList.toggle('active', p.dataset.id===id));
+  // update toolbar group filter to current sheet context
+}
+
+// ── Build row HTML ──
+function makeRow(sheetId, groupId, text, checked, hidden, menge, komm, rueck, textNote){
+  const rowId = uid();
+  const chkd = checked ? 'checked' : '';
+  const hdCls = hidden ? 'row-hidden' : '';
+  const chkCls = checked ? 'row-checked' : '';
+  const rueckCls = rueck ? 'row-rueckstand' : '';
+  const kommChk = komm ? 'checked' : '';
+  const rueckChk = rueck ? 'checked' : '';
+  return `<tr id="${rowId}" data-sheet="${sheetId}" data-group="${groupId}" class="${hdCls} ${chkCls} ${rueckCls}">
+    <td class="col-check"><input type="checkbox" class="item-checkbox" ${chkd} onchange="toggleRow(this)"></td>
+    <td class="item-label-cell"><input type="text" class="item-label-input" value="${esc(text)}" placeholder="Position…" /></td>
+    <td><input type="text" class="cell-input" placeholder="—" value="${esc(textNote||'')}" /></td>
+    <td><input type="text" class="cell-input" placeholder="—" value="${esc(menge||'')}" /></td>
+    <td class="cb-cell"><label class="cb-wrap ${komm?'checked-komm':''}">
+      <input type="checkbox" class="komm-cb" ${kommChk} onchange="onKommChange(this,'${sheetId}')">
+      <span class="cb-label">Komm.</span>
+    </label></td>
+    <td class="cb-cell"><label class="cb-wrap ${rueck?'checked-rueck':''}">
+      <input type="checkbox" class="rueck-cb" ${rueckChk} onchange="onRueckChange(this,'${sheetId}')">
+      <span class="cb-label">Rückst.</span>
+    </label></td>
+    <td class="col-actions">
+      <button class="row-action-btn hide-btn" title="Zeile aus-/einblenden" onclick="toggleHideRow(this)">◎</button>
+      <button class="row-action-btn del-btn" title="Zeile löschen" onclick="deleteRow(this)">✕</button>
+    </td>
+  </tr>`;
+}
+
+function toggleRow(cb){
+  const tr = cb.closest('tr');
+  tr.classList.toggle('row-checked', cb.checked);
+  updateBadge(tr.dataset.sheet);
+  updateGlobalProgress();
+}
+
+function toggleHideRow(btn){
+  const tr = btn.closest('tr');
+  tr.classList.toggle('row-hidden');
+  if(!showHiddenRows && tr.classList.contains('row-hidden')) tr.style.display = 'none';
+  else tr.style.display = '';
+  btn.style.opacity = tr.classList.contains('row-hidden') ? '0.4' : '1';
+}
+
+function deleteRow(btn){
+  const tr = btn.closest('tr');
+  const sheetId = tr.dataset.sheet;
+  if(confirm('Zeile löschen?')){ tr.remove(); updateBadge(sheetId); updateGlobalProgress(); updateRueckCount(); }
+}
+
+function onKommChange(cb, sheetId){
+  const wrap = cb.closest('.cb-wrap');
+  wrap.classList.toggle('checked-komm', cb.checked);
+}
+
+function onRueckChange(cb, sheetId){
+  const tr = cb.closest('tr');
+  const wrap = cb.closest('.cb-wrap');
+  wrap.classList.toggle('checked-rueck', cb.checked);
+  tr.classList.toggle('row-rueckstand', cb.checked);
+  updateRueckCount();
+}
+
+function markDirty(sheetId){ /* placeholder for future save */ }
+
+// ── Build section/group card ──
+function makeGroupCard(sheetId, groupTitle, items){
+  const gid_local = sheetId+'_'+groupTitle.replace(/[^a-z0-9]/gi,'_');
+  let rows = items.map(item=>makeRow(sheetId, gid_local, item, false, false,'','',false,'')).join('');
+  return `<div class="list-card" data-group="${groupTitle}" id="card_${gid_local}">
+    <div class="list-card-head">
+      <span class="group-name">${esc(groupTitle)}</span>
+      <div class="group-actions">
+        <button class="btn-xs" onclick="checkGroup('card_${gid_local}')">alle ✓</button>
+        <button class="btn-xs" onclick="clearGroup('card_${gid_local}')">reset</button>
+        <button class="btn-xs danger" onclick="hideCard('card_${gid_local}')">gruppe ausblenden</button>
+      </div>
+    </div>
+    <table class="cl-table">
+      <thead><tr>
+        <th class="col-check"></th>
+        <th>Position</th>
+        <th class="col-text">Text</th>
+        <th class="col-menge">Menge</th>
+        <th class="col-komm">Kommission</th>
+        <th class="col-rueck">Rückstand</th>
+        <th class="col-actions"></th>
+      </tr></thead>
+      <tbody id="tbody_${gid_local}">${rows}</tbody>
+    </table>
+    <div class="add-row-area">
+      <input type="text" class="add-row-input" id="newrow_${gid_local}" placeholder="Neue Position eingeben…" onkeydown="if(event.key==='Enter')addRowToGroup('${sheetId}','${gid_local}')" />
+      <button class="btn-add-row" onclick="addRowToGroup('${sheetId}','${gid_local}')">&#43; Zeile hinzufügen</button>
+    </div>
+  </div>`;
+}
+
+function addRowToGroup(sheetId, gid_local){
+  const inp = gid('newrow_'+gid_local);
+  const text = inp.value.trim();
+  const tbody = gid('tbody_'+gid_local);
+
+  // WICHTIG: <tr> muss in eine Tabelle geparst werden, sonst wirft der Browser ihn weg
+  const tmp = document.createElement('table');
+  tmp.innerHTML = '<tbody>' + makeRow(sheetId, gid_local, text, false, false,'',false,false,'') + '</tbody>';
+  const newTr = tmp.querySelector('tr');
+  if (!newTr) return;
+
+  tbody.appendChild(newTr);
+  inp.value = '';
+
+  const labelInp = newTr.querySelector('.item-label-input');
+  if(labelInp){
+    labelInp.focus();
+    labelInp.select();
+    newTr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  updateBadge(sheetId);
+  updateGlobalProgress();
+}
+
+function sortTbody(tbody){
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  rows.sort((a,b)=>{
+    const av = a.querySelector('.item-label-input')?.value||'';
+    const bv = b.querySelector('.item-label-input')?.value||'';
+    // checked rows go to bottom
+    const ac = a.classList.contains('row-checked') ? 1 : 0;
+    const bc = b.classList.contains('row-checked') ? 1 : 0;
+    if(ac!==bc) return ac-bc;
+    return av.localeCompare(bv,'de');
+  });
+  rows.forEach(r=>tbody.appendChild(r));
+}
+
+function sortGroup(gid_local){
+  sortTbody(gid('tbody_'+gid_local));
+}
+
+function checkGroup(cardId){
+  gid(cardId).querySelectorAll('.item-checkbox').forEach(cb=>{ cb.checked=true; cb.closest('tr').classList.add('row-checked'); });
+  const sheetId = gid(cardId).querySelector('tr[data-sheet]')?.dataset?.sheet;
+  if(sheetId){ updateBadge(sheetId); updateGlobalProgress(); }
+}
+
+function clearGroup(cardId){
+  gid(cardId).querySelectorAll('.item-checkbox').forEach(cb=>{ cb.checked=false; cb.closest('tr').classList.remove('row-checked'); });
+  gid(cardId).querySelectorAll('.cell-input,.item-label-input').forEach(i=>{ if(i.classList.contains('cell-input')&&!i.classList.contains('rueck')) return; });
+  const sheetId = gid(cardId).querySelector('tr[data-sheet]')?.dataset?.sheet;
+  if(sheetId){ updateBadge(sheetId); updateGlobalProgress(); }
+}
+
+function hideCard(cardId){
+  const card = gid(cardId);
+  const shown = card.style.display !== 'none';
+  card.style.display = shown ? 'none' : '';
+}
+
+function toggleShowHidden(){
+  showHiddenRows = !showHiddenRows;
+  gid('btn-show-hidden').classList.toggle('active', showHiddenRows);
+  document.querySelectorAll('tr.row-hidden').forEach(tr=>{ tr.style.display = showHiddenRows ? '' : 'none'; });
+}
+
+// ── Badge ──
+function updateBadge(sheetId){
+  const panel = document.querySelector(`.sheet-panel[data-id="${sheetId}"]`);
+  if(!panel) return;
+  const allCbs = panel.querySelectorAll('.item-checkbox');
+  const checkedCbs = panel.querySelectorAll('.item-checkbox:checked');
+  const badge = gid('badge_'+sheetId);
+  if(badge) badge.textContent = checkedCbs.length+'/'+allCbs.length;
+  // sum card
+  const sc = gid('sumchecked_'+sheetId); const su = gid('sumtotal_'+sheetId); const srp = gid('sumrueck_'+sheetId);
+  if(sc) sc.textContent = checkedCbs.length;
+  if(su) su.textContent = allCbs.length - checkedCbs.length;
+  if(srp){
+    const rv = panel.querySelectorAll('.rueck-cb:checked').length;
+    srp.textContent = rv;
+  }
+}
+
+function updateGlobalProgress(){
+  const allCbs = document.querySelectorAll('.sheet-panel:not([data-id="schrauben"]):not([data-id="frei"]) .item-checkbox');
+  const chkd = document.querySelectorAll('.sheet-panel:not([data-id="schrauben"]):not([data-id="frei"]) .item-checkbox:checked');
+  const pct = allCbs.length ? Math.round(chkd.length/allCbs.length*100) : 0;
+  gid('global-progress').style.width = pct+'%';
+  gid('global-pct').innerHTML = `<strong>${chkd.length}</strong> / ${allCbs.length} erledigt`;
+  updateRueckCount();
+}
+
+function updateRueckCount(){
+  const rv = document.querySelectorAll('.rueck-cb:checked').length;
+  gid('rueck-count').textContent = rv > 0 ? `⚠ ${rv} Rückstand` : '';
+}
+
+// ── Build main content ──
+function buildContent(){
+  const el = gid('main-content');
+  el.innerHTML = '';
+  SHEETS_DATA.forEach((s,i)=>{
+    const panel = document.createElement('div');
+    panel.className = 'sheet-panel' + (i===0?' active':'');
+    panel.dataset.id = s.id;
+
+    if(s.type==='table'){
+      panel.innerHTML = buildSchraubenPanel();
+    } else if(s.type==='free'){
+      panel.innerHTML = buildFreePanel();
+    } else {
+      let html = `<div class="sheet-summary">
+        <div class="sum-card green"><div class="sum-val" id="sumchecked_${s.id}">0</div><div class="sum-label">Erledigt</div></div>
+        <div class="sum-card amber"><div class="sum-val" id="sumtotal_${s.id}">0</div><div class="sum-label">Ausstehend</div></div>
+        <div class="sum-card red"><div class="sum-val" id="sumrueck_${s.id}">0</div><div class="sum-label">Rückstände</div></div>
+      </div>`;
+      s.sections.forEach(sec=>{ html += makeGroupCard(s.id, sec.title, sec.items); });
+      html += `<div class="add-group-area"><button class="add-group-btn" onclick="addGroup('${s.id}')">＋ Neue Gruppe hinzufügen</button></div>`;
+      panel.innerHTML = html;
+    }
+    el.appendChild(panel);
+    if(s.type!=='table'&&s.type!=='free') setTimeout(()=>updateBadge(s.id),0);
+  });
+}
+
+function addGroup(sheetId){
+  const name = prompt('Gruppenname:');
+  if(!name) return;
+  const panel = document.querySelector(`.sheet-panel[data-id="${sheetId}"]`);
+  const addBtn = panel.querySelector('.add-group-area');
+  const div = document.createElement('div');
+  div.innerHTML = makeGroupCard(sheetId, name, []);
+  addBtn.insertAdjacentElement('beforebegin', div.firstElementChild);
+  buildGroupFilter();
+}
+
+// ── Schrauben panel ──
+function buildSchraubenPanel(){
+  const rows = SCHRAUBEN_ITEMS.map(a=>`<tr>
+    <td>${esc(a)}</td>
+    <td>Pack</td>
+    <td><input class="schrauben-input" type="text" placeholder="—" /></td>
+    <td><input class="schrauben-input" type="text" placeholder="—" /></td>
+    <td><input class="schrauben-input" type="text" placeholder="—" /></td>
+  </tr>`).join('');
+  return `<div class="schrauben-wrap">
+    <table>
+      <thead><tr><th>Artikel</th><th>Einheit</th><th>Menge</th><th>Kommission</th><th>Rückstand</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+// ── Free panel ──
+function buildFreePanel(){
+  let freeRows = '';
+  for(let i=0;i<10;i++){
+    freeRows += `<tr>
+      <td><input class="free-td-input" type="text" placeholder="Position…" /></td>
+      <td><input class="free-td-input" type="text" placeholder="—" /></td>
+      <td><input class="free-td-input" type="text" placeholder="—" /></td>
+      <td><input class="free-td-input" type="text" placeholder="—" /></td>
+      <td><input class="free-td-input" type="text" placeholder="—" /></td>
+    </tr>`;
+  }
+  return `<div class="free-grid">
+    <div class="free-card"><div class="free-card-title">Bauvorhaben</div><textarea class="free-input" rows="3" placeholder="Projektbeschreibung…"></textarea></div>
+    <div class="free-card"><div class="free-card-title">Notizen</div><textarea class="free-input" rows="3" placeholder="Freie Notizen…"></textarea></div>
+    <div class="free-card"><div class="free-card-title">Kontakt / Bauleiter</div><textarea class="free-input" rows="3" placeholder="Name, Tel, E-Mail…"></textarea></div>
+    <div class="free-card"><div class="free-card-title">Sonstiges</div><textarea class="free-input" rows="3" placeholder="…"></textarea></div>
+  </div>
+  <div class="free-table-wrap">
+    <table class="free-table">
+      <thead><tr><th>Position</th><th>Menge</th><th>Kommission</th><th>Rückstand</th><th>Bemerkung</th></tr></thead>
+      <tbody id="free-tbody">${freeRows}</tbody>
+    </table>
+    <div class="add-row-area">
+      <input type="text" class="add-row-input" id="free-newrow" placeholder="Neue Position eingeben…" onkeydown="if(event.key==='Enter')addFreeRow()" />
+      <button class="btn-add-row" onclick="addFreeRow()">+ Hinzufügen</button>
+    </div>
+  </div>`;
+}
+
+function addFreeRow(){
+  const inp = gid('free-newrow');
+  const val = inp.value.trim();
+  const tbody = gid('free-tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input class="free-td-input" type="text" value="${esc(val)}" /></td>
+    <td><input class="free-td-input" type="text" placeholder="—" /></td>
+    <td><input class="free-td-input" type="text" placeholder="—" /></td>
+    <td><input class="free-td-input" type="text" placeholder="—" /></td>
+    <td><input class="free-td-input" type="text" placeholder="—" /></td>`;
+  tbody.appendChild(tr);
+  inp.value='';
+}
+
+function addNewTab(){
+  const name = prompt('Name des neuen Reiters:');
+  if(!name) return;
+  const id = 'custom_'+Date.now();
+  SHEETS_DATA.push({ id, name, sections:[{ title:'Allgemein', items:[] }] });
+  buildTabs();
+  buildContent();
+  buildGroupFilter();
+  switchTab(id);
+  updateGlobalProgress();
+}
+function getActiveSheetId(){
+  const active = document.querySelector('.tab-btn.active');
+  return active ? active.dataset.id : null;
+}
+
+function printFiltered(){
+  const activeId = getActiveSheetId();
+  if(!activeId) return;
+  const filter = gid('group-filter').value;
+
+  // Mark active panel for print
+  document.querySelectorAll('.sheet-panel').forEach(p=>p.classList.remove('print-active'));
+  const panel = document.querySelector(`.sheet-panel[data-id="${activeId}"]`);
+  if(!panel) return;
+  panel.classList.add('print-active');
+
+  // Mark individual cards: hide those not matching filter
+  panel.querySelectorAll('.list-card').forEach(card=>{
+    let show = false;
+    if(filter === 'all'){
+      show = card.style.display !== 'none';
+    } else if(filter === 'Rückstand'){
+      show = Array.from(card.querySelectorAll('.rueck-cb')).some(cb=>cb.checked) && card.style.display !== 'none';
+    } else {
+      show = card.dataset.group === filter && card.style.display !== 'none';
+    }
+    card.classList.toggle('print-hide', !show);
+  });
+
+  window.print();
+  setTimeout(()=>{
+    document.querySelectorAll('.sheet-panel').forEach(p=>p.classList.remove('print-active'));
+    panel.querySelectorAll('.list-card').forEach(c=>c.classList.remove('print-hide'));
+  }, 800);
+}
+
+function printAll(){
+  const activeId = getActiveSheetId();
+  if(!activeId) return;
+  document.querySelectorAll('.sheet-panel').forEach(p=>p.classList.remove('print-active'));
+  const panel = document.querySelector(`.sheet-panel[data-id="${activeId}"]`);
+  if(panel){
+    panel.classList.add('print-active');
+    panel.querySelectorAll('.list-card').forEach(c=>c.classList.remove('print-hide'));
+  }
+  window.print();
+  setTimeout(()=>document.querySelectorAll('.sheet-panel').forEach(p=>p.classList.remove('print-active')), 800);
+}
+
+// ── Manage tabs modal ──
+function openManageTabs(){
+  const list = gid('modal-tabs-list');
+  list.innerHTML = SHEETS_DATA.map(s=>{
+    const isHidden = hiddenTabs.has(s.id);
+    return `<div class="modal-item">
+      <label>${esc(s.name)}</label>
+      <label class="toggle-switch">
+        <input type="checkbox" ${isHidden?'':'checked'} onchange="toggleTabVisibility('${s.id}',this.checked)" />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>`;
+  }).join('');
+  gid('manage-modal').classList.add('open');
+}
+
+function closeManageTabs(){ gid('manage-modal').classList.remove('open'); }
+
+function toggleTabVisibility(id, visible){
+  const btn = gid('tab_'+id);
+  const panel = document.querySelector(`.sheet-panel[data-id="${id}"]`);
+  if(visible){
+    hiddenTabs.delete(id);
+    if(btn) btn.classList.remove('hidden-tab');
+  } else {
+    hiddenTabs.add(id);
+    if(btn) btn.classList.add('hidden-tab');
+    if(panel&&panel.classList.contains('active')){
+      const first = SHEETS_DATA.find(s=>!hiddenTabs.has(s.id));
+      if(first) switchTab(first.id);
+    }
+  }
+}
+
+gid('manage-modal').addEventListener('click',function(e){
+  if(e.target===this) closeManageTabs();
+});
+
+// ══════════════════════════════════════════════
+// SPEICHERN / LADEN  —  localStorage + JSON
+// ══════════════════════════════════════════════
+const LS_KEY = 'zm_checkliste_state';
+
+function collectState(){
+  const s = {
+    v: 4,
+    bauvorhaben: gid('bauvorhaben').value,
+    datum:       gid('datum').value,
+    hiddenTabs:  [...hiddenTabs],
+    groupFilter: gid('group-filter').value,
+    sheets: {}, schrauben: [], freeTexts: [], freeTbody: []
+  };
+  document.querySelectorAll('.sheet-panel').forEach(panel => {
+    const sid = panel.dataset.id;
+    if (sid === 'schrauben') return;
+    if (sid === 'frei') {
+      document.querySelectorAll('.free-input').forEach(ta => s.freeTexts.push(ta.value));
+      document.querySelectorAll('#free-tbody tr').forEach(tr =>
+        s.freeTbody.push([...tr.querySelectorAll('.free-td-input')].map(i => i.value)));
+      return;
+    }
+    const groups = [];
+    panel.querySelectorAll('.list-card').forEach(card => {
+      const rows = [];
+      card.querySelectorAll('tbody tr').forEach(tr => {
+        rows.push({
+          label:    tr.querySelector('.item-label-input')?.value || '',
+          textNote: tr.querySelectorAll('.cell-input')[0]?.value || '',
+          menge:    tr.querySelectorAll('.cell-input')[1]?.value || '',
+          komm:     tr.querySelector('.komm-cb')?.checked  || false,
+          rueck:    tr.querySelector('.rueck-cb')?.checked || false,
+          checked:  tr.querySelector('.item-checkbox')?.checked || false,
+          hidden:   tr.classList.contains('row-hidden')
+        });
+      });
+      groups.push({ title: card.dataset.group, hidden: card.style.display === 'none', rows });
+    });
+    s.sheets[sid] = groups;
+  });
+  document.querySelectorAll('.schrauben-wrap tbody tr').forEach(tr =>
+    s.schrauben.push([...tr.querySelectorAll('.schrauben-input')].map(i => i.value)));
+  return s;
+}
+
+function applyState(state){
+  if (!state || state.v !== 4) return;
+  if (state.bauvorhaben) gid('bauvorhaben').value = state.bauvorhaben;
+  if (state.datum)       gid('datum').value = state.datum;
+
+  hiddenTabs.clear();
+  if (state.hiddenTabs) state.hiddenTabs.forEach(id => hiddenTabs.add(id));
+
+  if (state.sheets) {
+    Object.entries(state.sheets).forEach(([sid, groups]) => {
+      const panel = document.querySelector('.sheet-panel[data-id="' + sid + '"]');
+      if (!panel) return;
+      panel.querySelectorAll('.list-card').forEach(c => c.remove());
+      const aga = panel.querySelector('.add-group-area');
+      groups.forEach(g => {
+        const gl = sid + '_' + g.title.replace(/[^a-z0-9]/gi, '_');
+        const rH = g.rows.map(r => makeRow(sid, gl, r.label, r.checked, r.hidden,
+          r.menge, r.komm, r.rueck, r.textNote || '')).join('');
+        const d = document.createElement('div');
+        d.innerHTML =
+          '<div class="list-card" data-group="' + esc(g.title) + '" id="card_' + gl + '"' +
+            (g.hidden ? ' style="display:none"' : '') + '>' +
+          '<div class="list-card-head">' +
+            '<span class="group-name">' + esc(g.title) + '</span>' +
+            '<div class="group-actions">' +
+              '<button class="btn-xs" onclick="checkGroup(\'card_' + gl + '\')">alle &#10003;</button>' +
+              '<button class="btn-xs" onclick="clearGroup(\'card_' + gl + '\')">reset</button>' +
+              '<button class="btn-xs danger" onclick="hideCard(\'card_' + gl + '\')">ausblenden</button>' +
+            '</div></div>' +
+          '<table class="cl-table"><thead><tr>' +
+            '<th class="col-check"></th><th>Position</th><th class="col-text">Text</th>' +
+            '<th class="col-menge">Menge</th><th class="col-komm">Kommission</th>' +
+            '<th class="col-rueck">R\u00fcckstand</th><th class="col-actions"></th>' +
+          '</tr></thead>' +
+          '<tbody id="tbody_' + gl + '">' + rH + '</tbody></table>' +
+          '<div class="add-row-area">' +
+            '<input type="text" class="add-row-input" id="newrow_' + gl +
+              '" placeholder="Neue Position\u2026"' +
+              ' onkeydown="if(event.key===\'Enter\')addRowToGroup(\'' + sid + '\',\'' + gl + '\')" />' +
+            '<button class="btn-add-row" onclick="addRowToGroup(\'' + sid + '\',\'' + gl + '\')">' +
+              '+ Hinzuf\u00fcgen</button>' +
+          '</div></div>';
+        if (aga) aga.insertAdjacentElement('beforebegin', d.firstElementChild);
+        else panel.appendChild(d.firstElementChild);
+        panel.querySelectorAll('#tbody_' + gl + ' tr.row-hidden')
+          .forEach(tr => { tr.style.display = 'none'; });
+      });
+      updateBadge(sid);
+    });
+  }
+  if (state.freeTexts)
+    document.querySelectorAll('.free-input')
+      .forEach((ta, i) => { if (state.freeTexts[i] != null) ta.value = state.freeTexts[i]; });
+  if (state.freeTbody) {
+    const rs = document.querySelectorAll('#free-tbody tr');
+    state.freeTbody.forEach((v, i) => {
+      const tr = rs[i]; if (!tr) return;
+      tr.querySelectorAll('.free-td-input').forEach((inp, j) => { if (v[j] != null) inp.value = v[j]; });
+    });
+  }
+  if (state.schrauben) {
+    const rs = document.querySelectorAll('.schrauben-wrap tbody tr');
+    state.schrauben.forEach((v, i) => {
+      const tr = rs[i]; if (!tr) return;
+      tr.querySelectorAll('.schrauben-input').forEach((inp, j) => { if (v[j] != null) inp.value = v[j]; });
+    });
+  }
+  hiddenTabs.forEach(id => {
+    const b = gid('tab_' + id);
+    if (b) { b.classList.add('hidden-tab'); b.style.display = 'none'; }
+  });
+  if (state.groupFilter) {
+    const sel = gid('group-filter');
+    if (sel) { sel.value = state.groupFilter; applyGroupFilter(); }
+  }
+  updateGlobalProgress();
+}
+
+// localStorage speichern
+function saveNow(){
+  const btn = gid('btn-save');
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(collectState()));
+    btn.innerHTML = '&#10003; Gespeichert';
+    btn.style.background = 'var(--green)';
+  } catch(e) { alert('localStorage nicht verfügbar: ' + e.message); }
+  setTimeout(() => { btn.innerHTML = '&#128190; Speichern'; btn.style.background = ''; }, 1500);
+}
+
+// localStorage laden
+function loadFromStorage(){
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    hiddenTabs.clear(); buildContent(); buildGroupFilter();
+    setTimeout(() => { applyState(state); }, 80);
+  } catch(e) { /* kein gespeicherter Stand */ }
+}
+
+// JSON Export (zum Teilen mit Kollegen)
+function exportJSON(){
+  const state = collectState();
+  const bau = (gid('bauvorhaben').value || 'Checkliste')
+    .replace(/[^a-z0-9äöüÄÖÜß\- ]/gi, '').trim().replace(/\s+/g, '_') || 'Checkliste';
+  const date = gid('datum').value || new Date().toISOString().split('T')[0];
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ZM_' + bau + '_' + date + '.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+// JSON Import (von Kollegen empfangen)
+function importJSON(input){
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const state = JSON.parse(e.target.result);
+      hiddenTabs.clear(); buildContent(); buildGroupFilter();
+      setTimeout(() => { applyState(state); saveNow(); }, 80);
+    } catch(err) { alert('Import-Fehler: ' + err.message); }
+  };
+  r.readAsText(f);
+  input.value = '';
+}
+
+// Auto-Save
+const AUTO_SEC = 600;
+let autoOn = false, autoIv = null, cdIv = null, secsLeft = AUTO_SEC;
+function toggleAuto(){
+  autoOn = !autoOn;
+  const btn = gid('btn-auto'), cd = gid('cd');
+  if (autoOn) {
+    btn.innerHTML = '&#128336; Auto: AN'; btn.classList.add('active');
+    cd.style.display = 'inline'; secsLeft = AUTO_SEC; renderCd();
+    autoIv = setInterval(() => { saveNow(); secsLeft = AUTO_SEC; }, AUTO_SEC * 1000);
+    cdIv   = setInterval(() => { secsLeft--; if (secsLeft < 0) secsLeft = AUTO_SEC; renderCd(); }, 1000);
+  } else {
+    btn.innerHTML = '&#128336; Auto: AUS'; btn.classList.remove('active');
+    cd.style.display = 'none';
+    clearInterval(autoIv); clearInterval(cdIv);
+  }
+}
+function renderCd(){
+  const m = Math.floor(secsLeft / 60), s = secsLeft % 60;
+  gid('cd').textContent = m + ':' + String(s).padStart(2, '0');
+}
+
+// ── Init ──
+buildTabs();
+buildContent();
+buildGroupFilter();
+updateGlobalProgress();
+gid('datum').value = new Date().toISOString().split('T')[0];
+
+setTimeout(() => {
+  loadFromStorage();
+  SHEETS_DATA.forEach(s => { if (s.type !== 'table' && s.type !== 'free') updateBadge(s.id); });
+  updateGlobalProgress();
+}, 100);
+</script>
+</body>
+</html>
